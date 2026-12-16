@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Twitchouse Africa | Experiential & Campus Marketing</title>
+    <meta name="description" content="Twitchouse Africa helps brands connect, engage and grow across Africa through experiential, campus and digital marketing." />
+    <meta property="og:title" content="Twitchouse Africa" />
+    <meta property="og:description" content="We help brands connect, engage and grow across Africa." />
+    <meta property="og:image" content="/images/hero_team.jpg" />
+    <meta name="theme-color" content="#172742" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      /* Loading screen: shown until the page has loaded (removed in src/main.jsx). */
+      #preloader { position: fixed; inset: 0; z-index: 9999; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; transition: opacity .45s ease, visibility .45s; }
+      #preloader.done { opacity: 0; visibility: hidden; }
+      #preloader img { width: 200px; height: auto; animation: pl-breathe 1.6s ease-in-out infinite; }
+      #preloader .pl-bar { width: 160px; height: 3px; border-radius: 3px; background: #F4F6F8; overflow: hidden; }
+      #preloader .pl-bar::after { content: ""; display: block; width: 40%; height: 100%; border-radius: 3px; background: #F75208; animation: pl-slide 1.1s ease-in-out infinite; }
+      @keyframes pl-breathe { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .75; transform: scale(.97); } }
+      @keyframes pl-slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+      @media (prefers-reduced-motion: reduce) { #preloader img, #preloader .pl-bar::after { animation: none; } }
+    </style>
+  </head>
+  <body>
+    <div id="preloader" role="status" aria-label="Loading">
+      <img src="/images/logo_h.png" alt="Twitchouse Africa" width="200" height="68" />
+      <div class="pl-bar"></div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
