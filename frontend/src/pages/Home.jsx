@@ -60,9 +60,11 @@ export default function Home() {
           <div className="grid-3 reasons">
             {REASONS.map((r) => (
               <div key={r.title} className="reason">
-                <span className="reason-icon"><Icon name={r.icon} size={26} /></span>
-                <h3>{r.title}</h3>
-                <p>{r.text}</p>
+                <span className="reason-icon"><Icon name={r.icon} size={24} /></span>
+                <div>
+                  <h3>{r.title}</h3>
+                  <p>{r.text}</p>
+                </div>
               </div>
             ))}
           </div>

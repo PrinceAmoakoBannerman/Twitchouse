@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import Icon from "./Icon.jsx";
+import WelcomePopup from "./WelcomePopup.jsx";
 import { CONTACT, SERVICES, SOCIALS } from "../content.js";
 import { trackPage } from "../seo.js";
 
@@ -146,6 +147,7 @@ export default function Layout() {
       <Header />
       <main id="main"><Outlet /></main>
       <Footer />
+      <WelcomePopup />
     </>
   );
 }
