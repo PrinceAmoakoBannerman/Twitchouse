@@ -5,7 +5,7 @@ import { mediaUrl, useApi } from "../api.js";
 import { CASE_STUDIES } from "../content.js";
 import { useSeo } from "../seo.js";
 import Icon from "../components/Icon.jsx";
-import { CaseCard, PageHero } from "../components/Blocks.jsx";
+import { CaseCard, PageHero, caseImage } from "../components/Blocks.jsx";
 
 export function OurWork() {
   useSeo("Our Work", "Case studies of Twitchouse Africa campaigns, activations and events.");
@@ -49,8 +49,9 @@ export function CaseStudy() {
       <PageHero title={item.title} crumb="Our Work" text={`${item.client} · ${item.category}`} />
       <section className="section">
         <div className="container narrow prose">
-          {item.cover_image && <img src={mediaUrl(item.cover_image)} alt={item.title} className="wide-img" />}
-          {!item.cover_image && <div className="facets wide-img case-cover"><span>{item.client}</span></div>}
+          {caseImage(item)
+            ? <img src={caseImage(item)} alt={item.title} className="wide-img case-hero-img" />
+            : <div className="facets wide-img case-cover"><span>{item.client}</span></div>}
           {!item.challenge && !item.activity && !item.result && <p className="lead">Full project details and photos will be published here soon.</p>}
           {item.challenge && <><h2>The challenge</h2><Paragraphs text={item.challenge} /></>}
           {item.activity && <><h2>What we did</h2><Paragraphs text={item.activity} /></>}

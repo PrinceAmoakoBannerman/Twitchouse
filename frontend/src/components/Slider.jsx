@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Icon from "./Icon.jsx";
-import { CLIENTS, SERVICE_POINTS } from "../content.js";
+import { CLIENTS, SERVICE_IMAGES, SERVICE_POINTS } from "../content.js";
 
 const AUTOPLAY_MS = 7000;
 
@@ -49,11 +49,13 @@ export function ServiceSlider({ services }) {
       <div className="slider-stage" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         {services.map((s, i) => {
           const points = s.points || SERVICE_POINTS[s.slug] || [];
+          const image = s.image || SERVICE_IMAGES[s.slug];
           return (
             <article key={s.slug} className={i === index ? "slide active" : "slide"} aria-hidden={i !== index}
               role="tabpanel" aria-roledescription="slide" aria-label={`${i + 1} of ${count}`}>
-              <div className="slide-visual facets" style={{ backgroundPosition: `${(i * 23) % 100}% ${(i * 37) % 100}%` }}>
-                <span className="slide-icon"><Icon name={s.icon} size={40} strokeWidth={1.6} /></span>
+              <div className="slide-visual facets">
+                {image && <img src={image} alt={s.title} loading={i === 0 ? "eager" : "lazy"} />}
+                <span className="slide-icon"><Icon name={s.icon} size={28} strokeWidth={1.8} /></span>
                 <span className="slide-count">{String(i + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}</span>
               </div>
               <div className="slide-body">

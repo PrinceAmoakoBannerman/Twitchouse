@@ -1,7 +1,7 @@
 // About, Services, Campus Network, Contact, Privacy and Not Found pages.
 import { Link } from "react-router-dom";
 import { useApi } from "../api.js";
-import { CONTACT, REASONS, SERVICES, STATS } from "../content.js";
+import { CONTACT, PHOTO_CREDITS, REASONS, SERVICE_IMAGES, SERVICES, STATS } from "../content.js";
 import { useSeo } from "../seo.js";
 import Icon from "../components/Icon.jsx";
 import { CtaPanel, Eyebrow, PageHero, SectionHead, StatRow } from "../components/Blocks.jsx";
@@ -71,7 +71,8 @@ export function Services() {
         <div className="container service-grid">
           {services.map((s) => (
             <article key={s.slug} id={s.slug} className="card service-detail">
-              <div className="icon-tile"><Icon name={s.icon} size={28} /></div>
+              {(s.image || SERVICE_IMAGES[s.slug]) && <img src={s.image || SERVICE_IMAGES[s.slug]} alt={s.title} className="service-img" loading="lazy" />}
+              <div className="icon-tile service-badge"><Icon name={s.icon} size={26} /></div>
               <div className="stack-sm">
                 <h2 className="h3">{s.title}</h2>
                 <p>{s.summary}</p>
@@ -200,6 +201,12 @@ export function Privacy() {
           <p>We use these details only to respond to your enquiry or to consider you for the campus network. We do not sell them.</p>
           <p>Your details are stored securely and are only visible to authorised Twitchouse Africa staff. You can ask us to update or delete them at any time by emailing <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.</p>
           <p>This website may use analytics to count visits and see which pages are popular.</p>
+          <h2>Photo credits</h2>
+          <ul className="credits">
+            {PHOTO_CREDITS.map((c) => (
+              <li key={c.file}><a href={c.source} target="_blank" rel="noopener noreferrer">{c.title.replace(/\.(jpe?g|png)$/i, "")}</a> by {c.author}, {c.license}{c.license.startsWith("CC BY") && " (resized)"}</li>
+            ))}
+          </ul>
         </div>
       </section>
     </>

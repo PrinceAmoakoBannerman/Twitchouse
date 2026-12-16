@@ -1,6 +1,12 @@
 import { Link } from "react-router-dom";
 import Icon from "./Icon.jsx";
 import { mediaUrl } from "../api.js";
+import { CASE_IMAGES } from "../content.js";
+
+/** The case study cover: uploaded photo first, then the bundled placeholder photo. */
+export function caseImage(item) {
+  return item.cover_image ? mediaUrl(item.cover_image) : CASE_IMAGES[item.slug] || "";
+}
 
 export function Eyebrow({ children, light }) {
   return <p className={light ? "eyebrow eyebrow-light" : "eyebrow"}>{children}</p>;
@@ -48,8 +54,8 @@ export function CaseCard({ item }) {
   return (
     <article className="case-card">
       <Link to={`/our-work/${item.slug}`} className="case-img-link" tabIndex={-1} aria-hidden="true">
-        {item.cover_image ? (
-          <img src={mediaUrl(item.cover_image)} alt="" loading="lazy" className="case-img" />
+        {caseImage(item) ? (
+          <img src={caseImage(item)} alt="" loading="lazy" className="case-img" />
         ) : (
           <div className="case-img case-img-empty facets"><span>{item.client}</span></div>
         )}

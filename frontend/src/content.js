@@ -64,3 +64,32 @@ export const REASONS = [
   { icon: "pulse", title: "Proven brand impact", text: "Campaigns with leading local and international brands that drive awareness, engagement and results." },
   { icon: "check", title: "End-to-end execution", text: "From concept to completion, one team manages every stage for seamless delivery." },
 ];
+
+// Placeholder photos (openly licensed, from Wikimedia Commons). Replace them with
+// Twitchouse Africa's own campaign photos when available, and update PHOTO_CREDITS.
+export const SERVICE_IMAGES = {
+  "experiential-sales-activation": "/images/services/experiential-sales-activation.jpg",
+  "campus-marketing": "/images/services/campus-marketing.jpg",
+  "brand-activation-management": "/images/services/brand-activation-management.jpg",
+  "trade-merchandising": "/images/services/trade-merchandising.jpg",
+  "digital-marketing": "/images/services/digital-marketing.jpg",
+  "strategy-creative": "/images/hero_team.jpg",
+};
+
+export const CASE_IMAGES = {
+  "indomie-u13-football-league": "/images/work/indomie-u13-football-league.jpg",
+  "momo-15-stakeholder-dinner-awards": "/images/work/momo-15-stakeholder-dinner-awards.jpg",
+  "gse-commercial-paper-launch": "/images/work/gse-commercial-paper-launch.jpg",
+};
+
+// Shown on the Privacy page, as the photo licences require.
+export const PHOTO_CREDITS = [
+  { file: "/images/services/experiential-sales-activation.jpg", title: "Chale Wote Street Art Festival 5.jpg", author: "Fquasie", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Chale_Wote_Street_Art_Festival_5.jpg" },
+  { file: "/images/services/campus-marketing.jpg", title: "AfroCuration Ghana 2023 on KNUST Campus Students and Lecturers.jpg", author: "Jemima2019", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:AfroCuration_Ghana_2023_on_KNUST_Campus_Students_and_Lecturers.jpg" },
+  { file: "/images/services/brand-activation-management.jpg", title: "Accra Mall (Interior).jpg", author: "jbdodane", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Accra_Mall_(Interior).jpg" },
+  { file: "/images/services/trade-merchandising.jpg", title: "Accra Mall Supermarket 1.jpg", author: "jbdodane", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Accra_Mall_Supermarket_1.jpg" },
+  { file: "/images/services/digital-marketing.jpg", title: "Selfie with phone.jpg", author: "Fquasie", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Selfie_with_phone.jpg" },
+  { file: "/images/work/indomie-u13-football-league.jpg", title: "Children playing football with their barefoot in northern Ghana.jpg", author: "Tahiru Rajab", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Children_playing_football_with_their_barefoot_in_northern_Ghana.jpg" },
+  { file: "/images/work/momo-15-stakeholder-dinner-awards.jpg", title: "American Spaces Creative Currency Event.jpg", author: "U.S. Embassy Ghana", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:American_Spaces_Creative_Currency_Event.jpg" },
+  { file: "/images/work/gse-commercial-paper-launch.jpg", title: "Accra Skyline.jpg", author: "Synth85", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Accra_Skyline.jpg" },
+];
