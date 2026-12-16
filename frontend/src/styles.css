@@ -283,7 +283,33 @@ a:hover { color: var(--navy); }
 
 /* about */
 .about-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 70% center; border-radius: var(--radius); }
-.mv-card { padding: 40px; }
+/* mission & vision band */
+.mv-band { padding: 96px 0; background: linear-gradient(rgba(15, 27, 48, .9), rgba(15, 27, 48, .92)), url("/images/services/campus-marketing.jpg") center / cover no-repeat; }
+.mv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; }
+.mv-item { border-left: 3px solid var(--orange); padding-left: 28px; display: flex; flex-direction: column; gap: 14px; }
+.mv-text { font: 600 22px/1.5 var(--head); color: var(--white); }
+@media (max-width: 760px) {
+  .mv-band { padding: 56px 0; }
+  .mv-grid { grid-template-columns: 1fr; gap: 36px; }
+  .mv-item { padding-left: 20px; }
+  .mv-text { font-size: 18px; }
+}
+
+/* numbered points */
+.numbered-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.numbered { border-top: 2px solid var(--line); padding-top: 24px; display: flex; flex-direction: column; gap: 10px; position: relative; }
+.numbered::before { content: ""; position: absolute; top: -2px; left: 0; width: 48px; height: 2px; background: var(--orange); }
+.numbered-num { font: 700 14px var(--head); color: var(--orange-deep); letter-spacing: 1px; }
+.numbered p { color: var(--dark); }
+@media (max-width: 760px) { .numbered-grid { grid-template-columns: 1fr; gap: 28px; } .numbered { padding-top: 18px; } }
+
+/* benefit list */
+.benefit-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.benefit-list li { display: flex; gap: 16px; align-items: flex-start; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.benefit-list li:first-child { border-top: 1px solid var(--line); }
+.benefit-list strong { display: block; font: 600 17px var(--head); color: var(--navy); margin-bottom: 2px; }
+.benefit-list p { color: var(--dark); font-size: 15px; }
+.benefit-icon { flex: none; width: 42px; height: 42px; border-radius: 50%; background: var(--orange-tint); color: var(--orange-deep); display: inline-flex; align-items: center; justify-content: center; }
 
 /* services page */
 .service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }

@@ -27,27 +27,25 @@ export function About() {
           <img src="/images/hero_team.jpg" alt="The Twitchouse Africa team" className="about-img" />
         </div>
       </section>
-      <section className="section section-soft">
-        <div className="container grid-2">
-          <div className="card mv-card">
-            <span className="icon-tile"><Icon name="target" size={26} /></span>
-            <h3>Our mission</h3>
-            <p>To deliver value-for-money promotional marketing solutions that exceed the expectations of our clients and best suit the youth.</p>
+      <section className="mv-band">
+        <div className="container mv-grid">
+          <div className="mv-item">
+            <p className="eyebrow eyebrow-light">Our mission</p>
+            <p className="mv-text">To deliver value-for-money promotional marketing solutions that exceed the expectations of our clients and best suit the youth.</p>
           </div>
-          <div className="card mv-card">
-            <span className="icon-tile"><Icon name="pulse" size={26} /></span>
-            <h3>Our vision</h3>
-            <p>To become a major preferred marketing agency that strongly projects brands and businesses to the 15 to 40 age group in Ghana and the rest of Africa.</p>
+          <div className="mv-item">
+            <p className="eyebrow eyebrow-light">Our vision</p>
+            <p className="mv-text">To become a major preferred marketing agency that strongly projects brands and businesses to the 15 to 40 age group in Ghana and the rest of Africa.</p>
           </div>
         </div>
       </section>
       <section className="section">
         <div className="container">
           <SectionHead eyebrow="How we work" title="What sets us apart" />
-          <div className="grid-3">
-            {REASONS.map((r) => (
-              <div key={r.title} className="card">
-                <span className="icon-tile"><Icon name={r.icon} size={26} /></span>
+          <div className="numbered-grid">
+            {REASONS.map((r, i) => (
+              <div key={r.title} className="numbered">
+                <span className="numbered-num">{String(i + 1).padStart(2, "0")}</span>
                 <h3>{r.title}</h3>
                 <p>{r.text}</p>
               </div>
@@ -133,12 +131,20 @@ export function CampusNetwork() {
         </div>
       </section>
       <section className="section section-soft">
-        <div className="container">
-          <SectionHead eyebrow="For students" title="Why join the network?" />
-          <div className="grid-3">
-            {BENEFITS.map(([icon, t, d]) => (
-              <div key={t} className="card"><span className="icon-tile"><Icon name={icon} size={26} /></span><h3>{t}</h3><p>{d}</p></div>
-            ))}
+        <div className="container split">
+          <img src="/images/services/campus-marketing.jpg" alt="Students at a campus event" className="about-img" loading="lazy" />
+          <div className="stack">
+            <Eyebrow>For students</Eyebrow>
+            <h2>Why join the network?</h2>
+            <ul className="benefit-list">
+              {BENEFITS.map(([icon, t, d]) => (
+                <li key={t}>
+                  <span className="benefit-icon"><Icon name={icon} size={20} /></span>
+                  <div><strong>{t}</strong><p>{d}</p></div>
+                </li>
+              ))}
+            </ul>
+            <a href="#join" className="btn btn-primary align-start">Join the network</a>
           </div>
         </div>
       </section>
