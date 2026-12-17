@@ -6,6 +6,14 @@ import Icon from "../components/Icon.jsx";
 import { CaseCard, Eyebrow, JoinBanner, SectionHead } from "../components/Blocks.jsx";
 import { EnquiryForm } from "../components/Forms.jsx";
 import { ClientMarquee, ServiceSlider } from "../components/Slider.jsx";
+import Hero, { CountUp } from "../components/Hero.jsx";
+
+const PROCESS = [
+  ["target", "Brief & insight", "We learn about your brand, your audience and what success looks like."],
+  ["pen", "Strategy & creative", "We plan the campaign and create the idea, materials and content."],
+  ["bolt", "Activation", "Our teams deliver it on campus, in store, at events and online."],
+  ["pulse", "Reporting", "You get a clear report on reach, engagement and results."],
+];
 
 export default function Home() {
   useSeo(null, "Twitchouse Africa helps brands connect, engage and grow across Africa through experiential, campus and digital marketing.");
@@ -15,23 +23,7 @@ export default function Home() {
 
   return (
     <>
-      {/* HERO */}
-      <section className="hero">
-        <div className="container hero-inner">
-          <div className="hero-copy">
-            <Eyebrow>Experiential &amp; campus marketing</Eyebrow>
-            <h1>We help brands connect, engage and grow across Africa.</h1>
-            <p className="lead">Twitchouse Africa is a marketing agency based in Accra. We plan and run campus activations, events, merchandising and digital campaigns for brands that want to reach young people.</p>
-            <div className="btn-row">
-              <Link to="/services" className="btn btn-primary btn-lg">Our Services <Icon name="arrow" size={18} /></Link>
-              <Link to="/contact" className="btn btn-outline btn-lg">Contact Us</Link>
-            </div>
-          </div>
-        </div>
-        <div className="hero-media">
-          <img src="/images/hero_team.jpg" alt="The Twitchouse Africa team in a meeting" width="1400" height="585" />
-        </div>
-      </section>
+      <Hero stats={stats} />
 
       {/* TRUSTED BY */}
       <section className="trusted" aria-label="Clients">
@@ -44,6 +36,22 @@ export default function Home() {
         <div className="container">
           <SectionHead eyebrow="What we do" title="Our services" link={["/services", "View all services"]} />
           <ServiceSlider services={services} />
+        </div>
+      </section>
+
+      {/* PROCESS */}
+      <section className="section section-soft">
+        <div className="container">
+          <SectionHead eyebrow="How we work" title="From brief to results" text="A clear, four-step process, with one team accountable from start to finish." />
+          <ol className="process">
+            {PROCESS.map(([icon, title, text], i) => (
+              <li key={title} className="process-step">
+                <span className="process-icon"><Icon name={icon} size={24} /><span className="process-num">{i + 1}</span></span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -70,7 +78,7 @@ export default function Home() {
           </div>
           <div className="band-stats">
             {stats.slice(0, 3).map((s) => (
-              <div key={s.label}><p className="stat-value">{s.value}</p><p className="stat-label">{s.label}</p></div>
+              <div key={s.label}><p className="stat-value"><CountUp value={s.value} /></p><p className="stat-label">{s.label}</p></div>
             ))}
           </div>
         </div>

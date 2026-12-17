@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import Icon from "./Icon.jsx";
 import WelcomePopup from "./WelcomePopup.jsx";
+import { FloatingActions, useScrollReveal } from "./Extras.jsx";
 import { CONTACT, SERVICES, SOCIALS } from "../content.js";
 import { trackPage } from "../seo.js";
 
@@ -44,23 +45,47 @@ function TopBar() {
 
 function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
+  const overHero = pathname === "/";
   useEffect(() => setOpen(false), [pathname]);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.classList.toggle("menu-locked", open);
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const light = (overHero && !scrolled) || open; // white logo and links
+  const cls = ["site-header", overHero ? "over-hero" : "", scrolled ? "scrolled" : "", open ? "menu-open" : ""].join(" ").trim();
+
   return (
-    <header className="site-header">
+    <header className={cls}>
       <div className="container header-row">
         <Link to="/" className="logo" aria-label="Twitchouse Africa home">
-          <img src="/images/logo_h.png" alt="Twitchouse Africa" width="150" height="51" />
+          <img src={light ? "/images/logo_h_rev.png" : "/images/logo_h.png"} alt="Twitchouse Africa" width="150" height="51" />
         </Link>
         <button className="menu-toggle" aria-expanded={open} aria-controls="main-nav" onClick={() => setOpen(!open)}>
           <Icon name={open ? "close" : "menu"} label={open ? "Close menu" : "Open menu"} />
         </button>
         <nav id="main-nav" aria-label="Main" className={open ? "nav open" : "nav"}>
-          {NAV.map(([to, label]) => (
-            <NavLink key={to} to={to} end={to === "/"}>{label}</NavLink>
+          {NAV.map(([to, label], i) => (
+            <NavLink key={to} to={to} end={to === "/"} style={{ "--i": i }}>{label}</NavLink>
           ))}
           <Link to="/contact" className="btn btn-primary nav-cta">Let's Talk</Link>
+          <div className="nav-contact">
+            <a href={`mailto:${CONTACT.email}`}><Icon name="mail" size={16} />{CONTACT.email}</a>
+            <a href={`tel:${CONTACT.phoneHref}`}><Icon name="call" size={16} />{CONTACT.phone}</a>
+            <Socials />
+          </div>
         </nav>
       </div>
     </header>
@@ -135,6 +160,7 @@ function Footer() {
 
 export default function Layout() {
   const { pathname } = useLocation();
+  useScrollReveal();
   useEffect(() => {
     window.scrollTo(0, 0);
     trackPage(pathname);
@@ -147,6 +173,7 @@ export default function Layout() {
       <Header />
       <main id="main"><Outlet /></main>
       <Footer />
+      <FloatingActions />
       <WelcomePopup />
     </>
   );
