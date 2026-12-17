@@ -65,12 +65,18 @@ function Header() {
   }, [open]);
 
   const light = (overHero && !scrolled) || open; // white logo and links
+
+  // On the home page already: close the menu and scroll back to the top.
+  const goHome = () => {
+    setOpen(false);
+    if (pathname === "/") window.scrollTo({ top: 0, behavior: "smooth" });
+  };
   const cls = ["site-header", overHero ? "over-hero" : "", scrolled ? "scrolled" : "", open ? "menu-open" : ""].join(" ").trim();
 
   return (
     <header className={cls}>
       <div className="container header-row">
-        <Link to="/" className="logo" aria-label="Twitchouse Africa home">
+        <Link to="/" className="logo" aria-label="Twitchouse Africa home" onClick={goHome}>
           <img src={light ? "/images/logo_h_rev.png" : "/images/logo_h.png"} alt="Twitchouse Africa" width="150" height="51" />
         </Link>
         <button className="menu-toggle" aria-expanded={open} aria-controls="main-nav" onClick={() => setOpen(!open)}>
@@ -118,7 +124,9 @@ function Footer() {
         </div>
 
         <div className="footer-brand">
-          <img src="/images/logo_h_rev.png" alt="Twitchouse Africa" width="180" height="61" />
+          <Link to="/" aria-label="Twitchouse Africa home" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+            <img src="/images/logo_h_rev.png" alt="Twitchouse Africa" width="180" height="61" />
+          </Link>
           <p>Experiential and campus marketing for brands that want to reach young people in Ghana and across Africa.</p>
           <Socials />
         </div>
