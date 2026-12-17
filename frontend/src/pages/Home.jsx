@@ -5,7 +5,7 @@ import { useSeo } from "../seo.js";
 import Icon from "../components/Icon.jsx";
 import { CaseCard, Eyebrow, JoinBanner, SectionHead } from "../components/Blocks.jsx";
 import { EnquiryForm } from "../components/Forms.jsx";
-import { ClientMarquee, ServiceSlider } from "../components/Slider.jsx";
+import { ClientMarquee, ServiceCarousel, ServiceSlider } from "../components/Slider.jsx";
 import Hero, { CountUp } from "../components/Hero.jsx";
 
 const PROCESS = [
@@ -36,6 +36,7 @@ export default function Home() {
         <div className="container">
           <SectionHead eyebrow="What we do" title="Our services" link={["/services", "View all services"]} />
           <ServiceSlider services={services} />
+          <ServiceCarousel services={services} />
         </div>
       </section>
 

@@ -85,6 +85,57 @@ export function ServiceSlider({ services }) {
   );
 }
 
+/** Phones: a row of service cards you swipe through, with the next card peeking in. */
+export function ServiceCarousel({ services }) {
+  const track = useRef(null);
+  const [active, setActive] = useState(0);
+
+  const onScroll = () => {
+    const el = track.current;
+    if (!el || !el.children.length) return;
+    const step = el.children[0].getBoundingClientRect().width + 14;
+    setActive(Math.min(services.length - 1, Math.round(el.scrollLeft / step)));
+  };
+  const goTo = (i) => {
+    const el = track.current;
+    const card = el?.children[Math.max(0, Math.min(services.length - 1, i))];
+    if (card) el.scrollTo({ left: card.offsetLeft - el.offsetLeft, behavior: "smooth" });
+  };
+
+  return (
+    <div className="svc-carousel">
+      <div className="svc-track" ref={track} onScroll={onScroll}>
+        {services.map((s, i) => {
+          const image = s.image || SERVICE_IMAGES[s.slug];
+          const points = s.points || SERVICE_POINTS[s.slug] || [];
+          return (
+            <article key={s.slug} className="svc-card">
+              <Link to={`/services#${s.slug}`} className="svc-media" tabIndex={-1} aria-hidden="true">
+                {image ? <img src={image} alt="" loading="lazy" /> : <span className="facets" />}
+                <span className="svc-num">{String(i + 1).padStart(2, "0")}</span>
+                <span className="svc-icon"><Icon name={s.icon} size={20} /></span>
+              </Link>
+              <div className="svc-body">
+                <h3><Link to={`/services#${s.slug}`}>{s.title}</Link></h3>
+                <p>{s.summary}</p>
+                {points.length > 0 && (
+                  <ul className="svc-tags">{points.map((p) => <li key={p}>{p}</li>)}</ul>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+      <div className="svc-nav">
+        <span className="svc-count"><strong>{String(active + 1).padStart(2, "0")}</strong> / {String(services.length).padStart(2, "0")}</span>
+        <span className="svc-bar"><span style={{ width: `${((active + 1) / services.length) * 100}%` }} /></span>
+        <button className="slider-btn" onClick={() => goTo(active - 1)} aria-label="Previous service" disabled={active === 0}><Icon name="chevronLeft" size={18} /></button>
+        <button className="slider-btn" onClick={() => goTo(active + 1)} aria-label="Next service" disabled={active === services.length - 1}><Icon name="chevronRight" size={18} /></button>
+      </div>
+    </div>
+  );
+}
+
 function ClientItem({ c }) {
   return c.logo
     ? <img src={c.logo} alt={c.name} style={{ height: c.h || 40 }} loading="lazy" />
