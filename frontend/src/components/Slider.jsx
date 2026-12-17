@@ -55,7 +55,6 @@ export function ServiceSlider({ services }) {
               role="tabpanel" aria-roledescription="slide" aria-label={`${i + 1} of ${count}`}>
               <div className="slide-visual facets">
                 {image && <img src={image} alt={s.title} loading={i === 0 ? "eager" : "lazy"} />}
-                <span className="slide-icon"><Icon name={s.icon} size={28} strokeWidth={1.8} /></span>
                 <span className="slide-count">{String(i + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}</span>
               </div>
               <div className="slide-body">
@@ -112,8 +111,7 @@ export function ServiceCarousel({ services }) {
             <article key={s.slug} className="svc-card">
               <Link to={`/services#${s.slug}`} className="svc-media" tabIndex={-1} aria-hidden="true">
                 {image ? <img src={image} alt="" loading="lazy" /> : <span className="facets" />}
-                <span className="svc-num">{String(i + 1).padStart(2, "0")}</span>
-                <span className="svc-icon"><Icon name={s.icon} size={20} /></span>
+                <span className="svc-num">{String(i + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}</span>
               </Link>
               <div className="svc-body">
                 <h3><Link to={`/services#${s.slug}`}>{s.title}</Link></h3>

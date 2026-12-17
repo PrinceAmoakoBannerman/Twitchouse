@@ -67,11 +67,11 @@ export function Services() {
         text="Experiential and campus marketing are at the centre of what we do. Around them, we plan, create and measure every part of the campaign." />
       <section className="section">
         <div className="container service-grid">
-          {services.map((s) => (
+          {services.map((s, i) => (
             <article key={s.slug} id={s.slug} className="card service-detail">
               {(s.image || SERVICE_IMAGES[s.slug]) && <img src={s.image || SERVICE_IMAGES[s.slug]} alt={s.title} className="service-img" loading="lazy" />}
-              <div className="icon-tile service-badge"><Icon name={s.icon} size={26} /></div>
               <div className="stack-sm">
+                <span className="service-index">{String(i + 1).padStart(2, "0")}</span>
                 <h2 className="h3">{s.title}</h2>
                 <p>{s.summary}</p>
                 {s.description && s.description.split(/\n\s*\n/).map((p, k) => <p key={k}>{p}</p>)}
@@ -92,9 +92,9 @@ const STEPS = [
 ];
 
 const BENEFITS = [
-  ["bolt", "Real experience", "Work on campaigns for well-known brands."],
-  ["pen", "Build your CV", "Gain skills in marketing, events and sales."],
-  ["bag", "Earn while you study", "Paid opportunities that fit around lectures."],
+  ["Real experience", "Work on campaigns for well-known brands."],
+  ["Build your CV", "Gain skills in marketing, events and sales."],
+  ["Earn while you study", "Paid opportunities that fit around lectures."],
 ];
 
 export function CampusNetwork() {
@@ -132,34 +132,50 @@ export function CampusNetwork() {
       </section>
       <section className="section section-soft">
         <div className="container split">
-          <img src="/images/services/campus-marketing.jpg" alt="Students at a campus event" className="about-img" loading="lazy" />
+          <figure className="photo-stat">
+            <img src="/images/services/campus-marketing.jpg" alt="Students at a campus event" loading="lazy" />
+            {stats[1] && (
+              <figcaption><strong>{stats[1].value}</strong><span>{stats[1].label}</span></figcaption>
+            )}
+          </figure>
           <div className="stack">
             <Eyebrow>For students</Eyebrow>
             <h2>Why join the network?</h2>
-            <ul className="benefit-list">
-              {BENEFITS.map(([icon, t, d]) => (
+            <p className="lead">Get hands-on marketing experience with real brands while you study.</p>
+            <ol className="benefit-list">
+              {BENEFITS.map(([t, d], i) => (
                 <li key={t}>
-                  <span className="benefit-icon"><Icon name={icon} size={20} /></span>
+                  <span className="benefit-num">{String(i + 1).padStart(2, "0")}</span>
                   <div><strong>{t}</strong><p>{d}</p></div>
                 </li>
               ))}
-            </ul>
-            <a href="#join" className="btn btn-primary align-start">Join the network</a>
+            </ol>
+            <a href="#join" className="btn btn-primary align-start">Join the network <Icon name="arrow" size={18} /></a>
           </div>
         </div>
       </section>
       <section id="join" className="section">
-        <div className="container split split-top">
-          <div className="stack">
-            <Eyebrow>Join us</Eyebrow>
-            <h2>How it works</h2>
-            <ol className="steps">
-              {STEPS.map(([t, d], i) => (
-                <li key={t}><span className="step-num">{i + 1}</span><div><strong>{t}</strong><p>{d}</p></div></li>
-              ))}
-            </ol>
+        <div className="container">
+          <div className="join-panel">
+            <div className="join-steps">
+              <Eyebrow light>Join us</Eyebrow>
+              <h2>How it works</h2>
+              <p>Three simple steps to get started.</p>
+              <ol className="timeline">
+                {STEPS.map(([t, d], i) => (
+                  <li key={t}>
+                    <span className="timeline-label">Step {i + 1}</span>
+                    <strong>{t}</strong>
+                    <p>{d}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="join-form">
+              <h3 className="form-title">Join the Campus Network</h3>
+              <StudentSignupForm />
+            </div>
           </div>
-          <div className="form-card"><h3 className="form-title">Join the Campus Network</h3><StudentSignupForm /></div>
         </div>
       </section>
     </>

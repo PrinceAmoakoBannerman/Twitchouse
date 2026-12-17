@@ -23,7 +23,7 @@ export function FloatingActions() {
 
 const REVEAL_SELECTOR = [
   ".section-head", ".slider", ".svc-carousel", ".process-step", ".reason", ".band-stats", ".split > *", ".case-card",
-  ".numbered", ".benefit-list li", ".mv-item", ".service-detail", ".join-row", ".form-card",
+  ".numbered", ".benefit-list li", ".join-panel", ".photo-stat", ".mv-item", ".service-detail", ".join-row", ".form-card",
 ].join(",");
 
 /** Fades sections up as they scroll into view. Skipped when the visitor prefers reduced motion. */

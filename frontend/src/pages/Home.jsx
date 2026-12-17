@@ -67,9 +67,9 @@ export default function Home() {
             <p>Good campaigns need insight, creativity, a clear strategy and careful execution. We bring all four to every project.</p>
           </div>
           <div className="grid-3 reasons">
-            {REASONS.map((r) => (
+            {REASONS.map((r, i) => (
               <div key={r.title} className="reason">
-                <span className="reason-icon"><Icon name={r.icon} size={24} /></span>
+                <span className="reason-num">{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <h3>{r.title}</h3>
                   <p>{r.text}</p>
