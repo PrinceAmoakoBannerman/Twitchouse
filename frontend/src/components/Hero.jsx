@@ -66,7 +66,6 @@ export default function Hero({ stats }) {
 
       <div className="container hero-inner">
         <div className="hero-copy">
-          <p className="hero-tag"><span className="hero-pulse" />Experiential &amp; campus marketing · Accra, Ghana</p>
           <h1>
             We help brands{" "}
             <span className="hero-word" aria-live="polite">
