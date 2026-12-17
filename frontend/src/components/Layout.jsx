@@ -132,7 +132,7 @@ function Footer() {
         </div>
 
         <div className="footer-cols">
-          <FooterCol title="Company" defaultOpen>
+          <FooterCol title="Company">
             <ul>
               <li><Link to="/about">About Us</Link></li>
               <li><Link to="/our-work">Our Work</Link></li>
