@@ -137,7 +137,7 @@ export function ServiceCarousel({ services }) {
 function ClientItem({ c }) {
   return c.logo
     ? <img src={c.logo} alt={c.name} style={{ height: c.h || 40 }} loading="lazy" />
-    : <span className="client-word">{c.name}</span>;
+    : <span className="client-word" style={c.color ? { color: c.color } : undefined}>{c.name}</span>;
 }
 
 /** Client logos scrolling slowly in a loop. The list is doubled so the loop is seamless. */

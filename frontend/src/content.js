@@ -39,10 +39,10 @@ export const CASE_STUDIES = [
 // Client logos in public/images/clients/. Confirm permission with each brand before launch.
 // Brands without a logo file yet are shown as text; add the file and a "logo" path to switch.
 export const CLIENTS = [
-  { name: "MTN", logo: "/images/clients/mtn.svg", h: 44 },
-  { name: "Telecel" },
+  { name: "MTN", logo: "/images/clients/mtn-yellow.svg", h: 50 },
+  { name: "Telecel", logo: "/images/clients/telecel.png", h: 44 },
   { name: "Coca-Cola", logo: "/images/clients/cocacola.svg", h: 40 },
-  { name: "Fan Milk" },
+  { name: "Fan Milk", color: "#0B4EA2" }, // no logo file yet: send the official one to replace this text
   { name: "Guinness", logo: "/images/clients/guinness.svg", h: 52 },
   { name: "Airtel", logo: "/images/clients/airtel.png", h: 52 },
   { name: "Unilever", logo: "/images/clients/unilever.svg", h: 34 },
